@@ -1,0 +1,6 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Bayesian Network Builder — Yu Liu" description="An interactive Bayesian inference engine written in C++ and compiled to WebAssembly. Build networks and explore probabilities in your browser.">
+  <div class="container"><header class="page-heading"><p class="eyebrow">INTERACTIVE EXPERIMENT</p><h1>Bayesian Network Builder.</h1></header><div class="page-content"><div class="tool-intro"><p>Build a network, load a demo, and set evidence to see inference in action. The C++ engine runs locally in your browser.</p><a class="button secondary" href="/bayes_app/">Open full screen</a></div><p class="tool-mobile-note">The canvas editor works best on a larger screen. On mobile, try the full-screen view in landscape.</p><iframe class="bayes-frame" src="/bayes_app/" title="Interactive Bayesian Network Builder" loading="lazy" allow="fullscreen" sandbox="allow-scripts allow-same-origin allow-downloads allow-modals"></iframe><p style="margin-top:22px"><a class="text-link" href="/blog/vibe-coding-wasm/">Read how I built it</a></p></div></div>
+</Base>

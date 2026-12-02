@@ -1,0 +1,82 @@
+---
+import '../styles/global.css';
+import '../styles/notebook.css';
+import Mark from '../components/Mark.astro';
+import { profile } from '../data/profile';
+const {
+  title = 'Yu Liu · 刘昱 — Machine Learning Engineer & Researcher',
+  description = profile.description,
+  image = '/images/social-contours.png',
+  imageAlt = 'Yu Liu — machine learning and research, with violet waves and faint stars on deep navy',
+  article = false,
+  noindex = false,
+} = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const nav = [{ label: 'Home', href: '/' }, { label: 'About', href: '/about/' }, { label: 'Writing', href: '/writing/' }, { label: 'Research', href: '/research/' }, { label: 'Library', href: '/library/' }];
+const path = Astro.url.pathname;
+const person = { '@context': 'https://schema.org', '@type': 'Person', '@id': 'https://yuliublog.com/#yu-liu', name: 'Yu Liu', alternateName: ['刘昱', 'darlliu'], url: 'https://yuliublog.com/', image: 'https://yuliublog.com/images/yu-liu.jpg', jobTitle: profile.title, worksFor: { '@type': 'Organization', name: 'Google' }, alumniOf: [{ '@type': 'CollegeOrUniversity', name: 'University of California, Irvine' }, { '@type': 'CollegeOrUniversity', name: 'Rice University' }], sameAs: [profile.linkedin, profile.github, profile.scholar], knowsAbout: ['Machine learning', 'Representation learning', 'Search ranking', 'Computational biology'] };
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#07141f" />
+    <meta name="description" content={description} />
+    <script is:inline>document.documentElement.classList.add('js-enabled');</script>
+    <script is:inline>
+      if (location.hostname === 'yuliublog.com' || location.hostname === 'www.yuliublog.com') {
+        const counter = document.createElement('script');
+        counter.async = true;
+        counter.src = 'https://static.zgo.at/count.js';
+        counter.dataset.goatcounter = 'https://yurlungur.goatcounter.com/count';
+        document.head.append(counter);
+      }
+    </script>
+    {noindex && <meta name="robots" content="noindex,follow" />}
+    <title>{title}</title>
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate" type="application/rss+xml" title="Yu Liu — Writing" href="/rss.xml" />
+    <meta property="og:type" content={article ? 'article' : 'website'} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(image, Astro.site)} />
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify(person).replace(/</g, '\\u003c')} />
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="/" aria-label="Yu Liu — home"><Mark /><span>Yu Liu <span class="brand-chinese" lang="zh">刘昱</span></span></a>
+        <button class="menu-toggle" aria-expanded="false" aria-controls="main-nav">Menu <span aria-hidden="true">☰</span></button>
+        <nav id="main-nav" aria-label="Main navigation">
+          {nav.map(item => <a href={item.href} aria-current={(item.href === '/' ? path === '/' : path.startsWith(item.href)) ? 'page' : undefined}>{item.label}</a>)}
+          <a class="nav-contact" href="/#contact">Let’s connect</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="site-footer">
+      <div class="container footer-top"><a class="brand" href="/"><Mark /><span>Yu Liu <span class="brand-chinese" lang="zh">刘昱</span></span></a><p>Curiosity, above and below the surface.</p><div class="footer-links"><a href={profile.github}>GitHub</a><a href={profile.linkedin}>LinkedIn</a><a href="/rss.xml">RSS</a></div></div>
+      <div class="container footer-bottom"><span>© {new Date().getUTCFullYear()} Yu Liu</span><span>Machine learning engineer. Researcher. Scuba diver.</span></div>
+    </footer>
+    <script>
+      const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
+      const nav = document.querySelector('#main-nav');
+      toggle?.addEventListener('click', () => { const open = toggle.getAttribute('aria-expanded') !== 'true'; toggle.setAttribute('aria-expanded', String(open)); nav?.classList.toggle('open', open); });
+      nav?.querySelectorAll('a').forEach(link => link.addEventListener('click', () => { toggle?.setAttribute('aria-expanded', 'false'); nav.classList.remove('open'); }));
+      document.addEventListener('keydown', event => { if (event.key === 'Escape' && toggle?.getAttribute('aria-expanded') === 'true') { toggle.setAttribute('aria-expanded', 'false'); nav?.classList.remove('open'); toggle.focus(); } });
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const targets = document.querySelectorAll<HTMLElement>('.section-head, .focus-card, .research-feature > div, .featured-post, .writing-aside, .contact-inner > div, .timeline-item, .artifact');
+        const observer = new IntersectionObserver(entries => { entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('is-visible'); observer.unobserve(entry.target); } }); }, { threshold: 0.06 });
+        targets.forEach(target => { target.dataset.reveal = ''; observer.observe(target); });
+        document.documentElement.classList.add('reveal-ready');
+      }
+    </script>
+  </body>
+</html>

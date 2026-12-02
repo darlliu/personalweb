@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import { publications } from '../data/publications';
+import { profile } from '../data/profile';
+---
+<Base title="Research & Publications — Yu Liu · 刘昱" description="Peer-reviewed research by Yu Liu in machine learning, circadian biology, metabolism, and genomics. Read papers and download available full-text PDFs.">
+  <div class="container"><header class="page-heading"><p class="eyebrow">RESEARCH & PUBLICATIONS</p><h1>Understanding<br /><em>complex systems.</em></h1><p>Machine learning and computational biology, with work on circadian rhythms, metabolism, and the information encoded in biological systems.</p></header>
+    <div class="page-content"><div class="research-summary"><span><strong>15</strong> research papers</span><span><strong>15</strong> full-text PDFs</span></div><p class="source-note">Selected publications from my research archive. <a class="text-link" href={profile.scholar}>Current profile on Google Scholar</a></p>
+    <div class="filter-panel" data-filter-controls hidden><label class="search-label" for="paper-search">Find a publication</label><input class="search-input" id="paper-search" type="search" placeholder="Search by title, journal, topic, or year…" autocomplete="off" /><div class="filter-buttons" aria-label="Filter publications by topic">{['All research','Circadian biology','Metabolism','Genomics'].map((t,i)=><button class="filter-button" type="button" data-topic={i===0 ? 'all':t} aria-pressed={i===0?'true':'false'}>{t}</button>)}</div></div>
+    <p class="result-count" role="status" aria-live="polite" data-count>{publications.length} publications · 15 full-text PDFs</p>
+    <div data-results>{publications.map(p=><article class="publication" data-topic={p.topic} data-search={`${p.title} ${p.venue} ${p.year} ${p.topic}`.toLowerCase()}><span class="publication-year">{p.year}</span><div><h2><a href={p.url}>{p.title}</a></h2><p class="publication-meta">{p.venue} <span aria-hidden="true">·</span> {p.topic}</p></div><div class="publication-links">{p.file&&<a href={`/pdf/${p.file}.pdf`} aria-label={`Read PDF: ${p.title}`}>Read PDF</a>}<a href={p.url} aria-label={`Publisher: ${p.title}`}>Publisher</a></div></article>)}</div><p class="empty-state" data-empty hidden>No publications match. Try a broader term or choose another topic.</p>
+    <div class="library-note"><p>Looking for my dissertation? <a class="text-link" href="https://escholarship.org/uc/item/829155f3">Read it in UC Irvine’s eScholarship archive</a>.</p></div></div>
+  </div>
+  <script>
+    const panel = document.querySelector<HTMLElement>('[data-filter-controls]');
+    if (panel) panel.hidden = false;
+    const input = document.querySelector<HTMLInputElement>('#paper-search');
+    const buttons = [...document.querySelectorAll<HTMLButtonElement>('.filter-button')];
+    const rows = [...document.querySelectorAll<HTMLElement>('.publication')];
+    let topic = 'all';
+    const update = () => { const query = input?.value.toLowerCase().trim() || ''; let count = 0; rows.forEach(row => { const show = (topic === 'all' || row.dataset.topic === topic) && (row.dataset.search || '').includes(query); row.hidden = !show; if (show) count++; }); const counter = document.querySelector('[data-count]'); if (counter) counter.textContent = `${count} ${count === 1 ? 'publication' : 'publications'}`; const empty = document.querySelector<HTMLElement>('[data-empty]'); if (empty) empty.hidden = count > 0; };
+    input?.addEventListener('input', update);
+    buttons.forEach(button => button.addEventListener('click', () => { topic = button.dataset.topic || 'all'; buttons.forEach(b => b.setAttribute('aria-pressed', String(b === button))); update(); }));
+  </script>
+</Base>

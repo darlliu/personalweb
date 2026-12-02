@@ -1,4 +1,10 @@
-# clj
+# Yu Liu's personal website
+
+The redesigned Astro website lives in [`site/`](site/). Start with the [new site README](site/README.md) for development and publishing, and the [migration guide](site/MIGRATION.md) for moving from EC2 to Cloudflare Pages while retaining the Namecheap domain.
+
+The Clojure source below remains available for rollback during migration.
+
+## Legacy Clojure application
 
 generated using Luminus version "4.16"
 

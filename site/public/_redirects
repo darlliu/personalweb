@@ -1,0 +1,7 @@
+/papers /research/ 301
+/papers/ /research/ 301
+/blogs /writing/ 301
+/blogs/ /writing/ 301
+/notes /writing/ 301
+/notes/ /writing/ 301
+/notes/* /writing/ 301

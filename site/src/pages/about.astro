@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import { experience, profile, workHighlights, recognition } from '../data/profile';
+---
+<Base title="About Yu Liu · 刘昱 — ML Engineering & Research">
+  <div class="container">
+    <header class="page-heading"><p class="eyebrow">A LITTLE BACKGROUND</p><h1>Research instincts.<br /><em>Engineering depth.</em></h1><p>I’m Yu Liu (刘昱), a Staff Software Engineer and Modeling Tech Lead at Google. I work where machine-learning ideas meet the realities of production.</p></header>
+    <div class="page-content">
+      <div class="intro-grid"><div class="intro-copy"><p>My path runs from biochemistry at Rice University to a Ph.D. in Computer Science at UC Irvine, then search at LinkedIn and large-scale AI at Google.</p><p>That mix shapes how I approach problems: understand the underlying system, ask what the evidence supports, and build something that holds up beyond an experiment.</p><p>Today, my focus includes user-sequence representation learning, ranking losses, knowledge distillation, and evaluating applied generative-AI systems. I also mentor engineers and help teams turn ambiguous modeling problems into clear technical direction.</p><div class="fact-row"><span>Python · C++ · Java</span><span>San Francisco Bay Area</span><span>Ph.D. · Computer Science</span></div><a class="button primary" href="/pdf/cv.pdf">View résumé <span class="pdf-label">PDF</span></a></div><div class="portrait"><figure><img src="/images/yu-liu.jpg" alt="Yu Liu" width="400" height="400" loading="lazy" /><figcaption>Yu Liu <span lang="zh">· 刘昱</span></figcaption></figure></div></div>
+      <section class="work-highlights"><p class="eyebrow">SELECTED CONTRIBUTIONS</p><h2>Beyond the architecture.</h2><div class="work-highlight-grid">{workHighlights.map(item => <article><h3>{item.title}</h3><p>{item.text}</p></article>)}</div><a class="text-link" href="/writing/">Read my writing</a></section>
+      <section class="timeline"><p class="eyebrow">THE PATH SO FAR</p><h2>Experience.</h2>{experience.map(item=><article class="timeline-item"><div class="timeline-company"><h3>{item.company}</h3><span>{item.dates}</span></div><div class="timeline-content"><h4>{item.role}</h4><p>{item.text}</p><ul>{item.details.map(detail=><li>{detail}</li>)}</ul></div></article>)}</section>
+      <section class="timeline"><p class="eyebrow">FOUNDATIONS</p><h2>Education & recognition.</h2><article class="timeline-item"><div class="timeline-company"><h3>Education</h3></div><div class="timeline-content"><h4>Ph.D. in Computer Science · UC Irvine, 2018</h4><p>Baldi Group · Machine learning and computational biology</p><h4>B.S. in Biochemistry · Rice University, 2012</h4><p>Magna cum laude</p></div></article><article class="timeline-item"><div class="timeline-company"><h3>Recognition</h3></div><div class="timeline-content">{recognition.map(award => <div class="recognition-item"><h4>{award.title} · {award.year}</h4>{award.detail && <p>{award.detail}</p>}</div>)}</div></article></section>
+      <section class="personal-note"><p class="eyebrow">BEYOND THE SCREEN</p><h2>Another kind of exploration.</h2><p>I enjoy scuba diving. The deep-blue palette here is a small nod to that part of my life: a different perspective, a quieter pace, and plenty left to discover.</p></section>
+      <p style="margin-top:35px"><a class="text-link" href={profile.linkedin}>Connect on LinkedIn</a></p>
+    </div>
+  </div>
+</Base>

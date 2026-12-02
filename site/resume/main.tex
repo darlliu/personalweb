@@ -1,0 +1,145 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[empty]{fullpage}
+\usepackage{geometry}
+\geometry{top=0.38in, bottom=0.38in, left=0.48in, right=0.48in}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{charter}
+
+% Colors
+\definecolor{primary}{RGB}{20, 45, 95}
+\definecolor{PRIMARY}{RGB}{20, 45, 95}
+\definecolor{textdark}{RGB}{30, 30, 30}
+\definecolor{graytext}{RGB}{80, 80, 80}
+\definecolor{linkblue}{RGB}{0, 80, 160}
+
+\hypersetup{
+    pdftitle={Yu Liu - Resume},
+    pdfauthor={Yu Liu},
+    colorlinks=true,
+    linkcolor=linkblue,
+    urlcolor=linkblue,
+    citecolor=linkblue
+}
+
+% Section formatting
+\titleformat{\section}
+  {\large\bfseries\color{primary}}
+  {}{0em}{\MakeUppercase}[\vspace{-1pt}\color{primary}\titlerule]
+
+\titlespacing*{\section}{0pt}{8pt}{4pt}
+\setlength{\parindent}{0pt}
+
+% Keep wrapped lines flush with the bullet text and leave room between entries.
+\setlist[itemize]{
+    labelindent=0.3em,
+    leftmargin=*,
+    labelsep=0.55em,
+    topsep=3pt,
+    itemsep=2pt,
+    parsep=0pt,
+    partopsep=0pt,
+    before=\raggedright
+}
+
+\begin{document}
+\pagestyle{empty}
+
+%----------------------------------------------------------------------------------------
+%   HEADER
+%----------------------------------------------------------------------------------------
+\begin{center}
+    {\Huge \textbf{\color{primary} Yu Liu}} \\[2.5pt]
+    \small
+    San Francisco Bay Area \ \textbar\
+    \href{https://yuliublog.com}{yuliublog.com} \ \textbar\
+    \href{https://www.linkedin.com/in/yu-liu-extrainfo/}{LinkedIn} \ \textbar\
+    \href{https://github.com/darlliu}{GitHub} \ \textbar\
+    \href{https://scholar.google.com/citations?user=4CDnUJEAAAAJ\&hl=en}{Google Scholar}
+\end{center}
+\vspace{-5pt}
+
+%----------------------------------------------------------------------------------------
+%   SUMMARY
+%----------------------------------------------------------------------------------------
+\section{Summary}
+{\raggedright
+\textbf{Staff Software Engineer and Modeling Tech Lead} at Google with 18+ years of hands-on programming experience. Builds deep learning models and large-scale data processing systems, with experience in Python, C++, and Java. Leads and co-leads modeling work from experimentation to production across user representation, ranking, knowledge distillation, and applied generative AI. Ph.D. in Computer Science.\par}
+
+%----------------------------------------------------------------------------------------
+%   EXPERIENCE
+%----------------------------------------------------------------------------------------
+\section{Experience}
+
+\textbf{Google} \hfill Mountain View, CA \\
+\textit{Staff Software Engineer, Ads Modeling \& Ads AI} \hfill Nov. 2021 -- Present
+\begin{itemize}
+    \item \textbf{Technical Leadership:} Lead and co-lead modeling strategy, experimentation, and production integration for large-scale user representation, ranking, and distillation.
+    \item \textbf{Production Engineering:} Built reusable modeling, inference, and evaluation components adopted by partner teams across ranking and bidding systems.
+    \item \textbf{Recognition:} Google Tech Impact Award (2024), Ads Tech Impact Award (2023), and SAGE Excellence Award, Innovation, First Runner-Up (Q1 2025).
+\end{itemize}
+\addvspace{5pt}
+
+\textbf{LinkedIn} \hfill Sunnyvale, CA \\
+\textit{Senior Software Engineer, Core Search} \hfill Aug. 2018 -- Nov. 2021
+\begin{itemize}
+    \item Primary engineer in core search focusing on entity search, query auto-completion, and multi-vertical search blending.
+    \item Led end-to-end architecture and deployment of a blending layer for type-ahead instant search.
+\end{itemize}
+\addvspace{5pt}
+
+\textbf{University of California, Irvine} \hfill Irvine, CA \\
+\textit{Graduate Researcher (Ph.D.), Baldi Group} \hfill Jan. 2013 -- Jul. 2018
+\begin{itemize}
+    \item Applied statistical machine learning to high-throughput biological data. Co-authored work in \textit{Cell}, \textit{Cell Metabolism}, \textit{PNAS}, and \textit{Nature Communications}.
+\end{itemize}
+
+%----------------------------------------------------------------------------------------
+%   SELECTED PROJECTS & TECHNICAL LEADERSHIP
+%----------------------------------------------------------------------------------------
+\section{Selected Engineering \& Modeling Projects}
+
+\textbf{Large-Scale User Representation \& Journey Architectures} \textbar\ \textit{Modeling Lead / Co-Lead} \hfill Google
+\begin{itemize}
+    \item Led and co-led successive generations of transformer-based user modeling, from model experiments through production integration.
+    \item Built hybrid sequence models that combine event embeddings and tokenized features, with an emphasis on inference efficiency and reuse.
+    \item Applied layer distillation to warm-start new model generations and reduce the training data required.
+\end{itemize}
+\addvspace{5pt}
+
+\textbf{Loss Engineering, Ranking Optimization \& Distillation} \textbar\ \textit{Modeling TL, Main Engineer} \hfill Google
+\begin{itemize}
+    \item Developed continuous knowledge-distillation training candidates and helped integrate them into production ranking.
+    \item Led implementation and launch work for ordinal regression in ranking, collaborating on modeling and evaluation.
+    \item Simplified a core pairwise ranking model to reduce technical debt and improve alignment between offline evaluation and online behavior.
+\end{itemize}
+\addvspace{5pt}
+
+\textbf{Generative AI, Efficient Inference \& Evaluation} \textbar\ \textit{Modeling Lead / Contributor} \hfill Google
+\begin{itemize}
+    \item \textbf{Inference Infrastructure:} Built bulk inference and output delivery pipelines for generated content, with components reused in production.
+    \item \textbf{Quality Evaluation:} Developed an automated helpfulness evaluator to support quality decisions for generated content.
+    \item \textbf{Live Experiments:} Built modeling and inference components for user-facing experiments, including work on model efficiency and quality assessment.
+\end{itemize}
+\addvspace{5pt}
+
+\textbf{Contrastive User Embeddings} \textbar\ \textit{Modeling Lead} \hfill Google
+\begin{itemize}
+    \item Developed long-term user representations with contrastive learning and supported their evaluation and adoption across partner teams.
+\end{itemize}
+
+%----------------------------------------------------------------------------------------
+%   EDUCATION
+%----------------------------------------------------------------------------------------
+\section{Education}
+
+\textbf{University of California, Irvine} \hfill Irvine, CA \\
+Ph.D. in Computer Science (GPA: 3.87 / 4.00) \hfill 2012 -- 2018 \\[3pt]
+\textbf{Rice University} \hfill Houston, TX \\
+B.S. in Biochemistry, \textit{Magna Cum Laude} (GPA: 3.80 / 4.00) \hfill 2010 -- 2012
+
+\end{document}

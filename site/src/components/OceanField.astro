@@ -1,0 +1,58 @@
+---
+function wave(layer: number) {
+  const offset = layer - 8;
+  return [
+    `M235 ${649 + 5 * offset}`,
+    `C465 ${668 + 8 * offset} 578 ${602 + 11 * offset} 717 ${525 + 13 * offset}`,
+    `S914 ${232 + 10 * offset} 1053 ${232 + 12 * offset}`,
+    `C1217 ${232 + 13 * offset} 1162 ${482 + 7 * offset} 1303 ${470 + 10 * offset}`,
+    `S1469 ${311 + 13 * offset} 1580 ${326 + 15 * offset}`,
+  ].join(' ');
+}
+
+const waves = Array.from({ length: 17 }, (_, layer) => ({
+  path: wave(layer),
+  opacity: layer % 4 === 0 ? .49 : .23 + layer * .012,
+}));
+const stars = [
+  [740, 167, 1.2], [824, 123, .8], [876, 191, 1.1], [928, 84, 1.2],
+  [997, 134, .8], [1073, 94, 1], [1138, 135, 1.4], [1208, 75, 1],
+  [1245, 215, 1.25], [1288, 142, .9], [1358, 108, 1.2], [1388, 244, .8],
+  [1160, 560, .8], [1334, 589, 1], [830, 608, .9], [1016, 598, .8],
+];
+---
+<div class="ocean-field" aria-hidden="true">
+  <svg viewBox="0 0 1440 760" preserveAspectRatio="xMidYMid slice" focusable="false">
+    <defs>
+      <linearGradient id="wave-ink" x1="410" y1="590" x2="1400" y2="240" gradientUnits="userSpaceOnUse">
+        <stop stop-color="#627aa7" stop-opacity=".15" />
+        <stop offset=".45" stop-color="#7d8fc4" />
+        <stop offset=".74" stop-color="#b3a3df" />
+        <stop offset="1" stop-color="#8399cb" />
+      </linearGradient>
+      <radialGradient id="wave-light">
+        <stop stop-color="#584886" stop-opacity=".34" />
+        <stop offset="1" stop-color="#584886" stop-opacity="0" />
+      </radialGradient>
+      <linearGradient id="wave-fade">
+        <stop offset=".19" stop-color="black" />
+        <stop offset=".67" stop-color="white" />
+      </linearGradient>
+      <mask id="wave-mask"><rect width="1440" height="760" fill="url(#wave-fade)" /></mask>
+    </defs>
+    <ellipse cx="1060" cy="346" rx="590" ry="376" fill="url(#wave-light)" />
+    <g mask="url(#wave-mask)">
+      <g fill="#c4b9e8" opacity=".46">
+        {stars.map(([x, y, radius]) => <circle cx={x} cy={y} r={radius} />)}
+        <path d="M1020 112h8m-4-4v8M1316 195h8m-4-4v8" fill="none" stroke="#c4b9e8" stroke-width=".7" />
+      </g>
+      <g fill="none" stroke="url(#wave-ink)" stroke-width="1.15">
+        {waves.map(wave => <path d={wave.path} opacity={wave.opacity} />)}
+      </g>
+      <g class="ocean-current" fill="none" stroke="url(#wave-ink)" stroke-width="1.8">
+        <path pathLength="1" d={wave(4)} stroke-opacity=".78" />
+        <path pathLength="1" d={wave(12)} stroke-opacity=".59" />
+      </g>
+    </g>
+  </svg>
+</div>

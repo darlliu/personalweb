@@ -14,5 +14,8 @@ profiles.clj
 /yuyu
 /node_modules
 /log
+/.sites-publish/
+/output/site-*.tar.gz
+/private-notes/
 
 

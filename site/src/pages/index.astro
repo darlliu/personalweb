@@ -1,0 +1,67 @@
+---
+import Base from '../layouts/Base.astro';
+import SectionHead from '../components/SectionHead.astro';
+import OceanField from '../components/OceanField.astro';
+import { focus, profile } from '../data/profile';
+import { getCollection } from 'astro:content';
+const posts = (await getCollection('blog', p => !p.data.draft)).sort((a,b) => b.data.date.valueOf()-a.data.date.valueOf());
+const featured = posts[0]?.data;
+const featuredDate = featured && new Intl.DateTimeFormat('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' }).format(featured.date);
+---
+<Base>
+  <section class="hero">
+    <OceanField />
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow hero-intro">YU LIU <span class="slash">/</span> <span lang="zh">刘昱</span></p>
+        <h1>Building intelligent<br />systems. Exploring<br /><em>deeper.</em></h1>
+        <p class="hero-description">I’m a machine learning engineer and researcher.<br class="desktop-break" /> I turn complex ideas into systems that work at scale.</p>
+        <p class="hero-role">Staff Software Engineer & Modeling Tech Lead at <strong>Google</strong></p>
+        <div class="hero-actions"><a class="button primary" href="/about/">Explore my work</a><a class="button quiet" href="/pdf/cv.pdf">View résumé <span class="pdf-label">PDF</span></a></div>
+      </div>
+      <div class="hero-note"><span class="fine-line"></span><span>Following the current.<br />Looking a little deeper.</span></div>
+      <div class="hero-bottom"><span>MACHINE LEARNING <span class="small-cross">+</span> SYSTEMS <span class="small-cross">+</span> CURIOSITY</span><a href="#focus">Discover below <span class="scroll-line" aria-hidden="true"></span></a></div>
+    </div>
+  </section>
+  <div class="credential-strip"><div class="container credential-inner"><span class="credential-label">A path through research & engineering</span><span class="org">Google</span><span class="org linkedin-word">LinkedIn</span><span class="org university">UC Irvine</span><span class="org university">Rice University</span></div></div>
+  <section class="section container" id="focus">
+    <SectionHead label="WHAT I WORK ON" title="Ideas that hold up at scale." href="/about/" link="More about my work" />
+    <div class="focus-grid">{focus.map((item,i) => <article class="focus-card"><div class:list={['focus-art',`focus-art-${i}`]} aria-hidden="true">{i===0 ? <svg viewBox="0 0 260 90"><path d="M0 70C35 70 28 25 65 25S95 70 130 70 160 25 195 25s40 45 65 45M0 48C35 48 28 3 65 3s30 45 65 45 30-45 65-45 40 45 65 45"/><path d="M0 88C35 88 28 43 65 43s30 45 65 45 30-45 65-45 40 45 65 45" opacity=".3"/></svg> : i===1 ? <svg viewBox="0 0 260 90"><path d="M25 75 75 22 126 57 185 12 235 48M25 16 75 70 126 33 185 78 235 40"/>{[[25,75],[75,22],[126,57],[185,12],[235,48]].map(([x,y])=><circle cx={x} cy={y} r="4"/>)}</svg> : <svg viewBox="0 0 260 90">{[0,1,2,3,4].map(n=><path d={`M${35+n*9} 75 C${20+n*13} 10 ${210-n*13} 10 ${225-n*9} 75`}/>)}<path d="M80 70h100" opacity=".3"/></svg>}</div><p class="eyebrow">{item.label}</p><h3>{item.title}</h3><p>{item.text}</p><div class="tags">{item.tags.map(tag=><span>{tag}</span>)}</div></article>)}</div>
+  </section>
+  <section class="research-band"><div class="container research-feature"><div><p class="eyebrow">ROOTED IN RESEARCH</p><h2>From biological rhythms<br />to intelligent systems.</h2><p>My work began with a question: how do complex systems make sense of information? At UC Irvine, I studied it through machine learning and computational biology. Today, I build AI systems used at industrial scale.</p><a class="text-link" href="/research/">Explore the research</a></div><div class="research-stats"><div><strong>15</strong><span>Papers in the archive</span></div><div><strong>18+</strong><span>Years of hands-on programming</span></div><div><strong>Ph.D.</strong><span>Computer Science · UC Irvine</span></div><p>Research in Cell, Cell Metabolism, PNAS,<br />Nature Communications, and more.</p></div></div></section>
+  {featured && <section class="section container">
+    <SectionHead title="Latest writing" href="/writing/" link="All writing" />
+    <a class:list={['featured-post', 'featured-writing', { 'has-image': featured.featuredImage }]} href={`/blog/${featured.slug}/`}>
+      <div class="featured-copy">
+        <div class="post-meta"><span>{featured.category}</span><time datetime={featured.date.toISOString()}>{featuredDate}</time></div>
+        <h3>{featured.featuredTitle || featured.title}</h3>
+        <p>{featured.description}</p>
+        <span class="read-label">Read the post</span>
+      </div>
+      {featured.featuredImage && <img src={featured.featuredImage} alt="" width="547" height="324" loading="lazy" />}
+    </a>
+  </section>}
+  <section class="contact-section" id="contact"><div class="container contact-inner"><div><p class="eyebrow">LET’S CONNECT</p><h2>Good conversations<br />start with curiosity.</h2><p>Interested in machine learning, research, or building something thoughtful? You can find me here.</p></div><div class="contact-links"><a href={profile.linkedin}><span>LinkedIn</span><span>Professional conversations</span></a><a href={profile.github}><span>GitHub</span><span>Code & experiments · @darlliu</span></a><a href={profile.scholar}><span>Google Scholar</span><span>Papers & citations</span></a></div></div></section>
+</Base>
+
+<style>
+  .featured-writing {
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: linear-gradient(120deg, #191e32, #0c1724);
+    overflow: hidden;
+  }
+  .featured-writing.has-image {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr);
+    align-items: center;
+  }
+  .featured-writing .featured-copy { padding: clamp(24px, 4.3vw, 56px); }
+  .featured-writing :global(.post-meta) { flex-wrap: wrap; gap: 4px 16px; color: var(--accent); }
+  .featured-writing h3 { font-size: clamp(1.6rem, 3.25vw, 2.6rem); margin-bottom: 12px; line-height: 1.2; }
+  .featured-writing p { font-size: 1rem; max-width: 34rem; margin-bottom: 20px; }
+  .featured-writing img { width: 100%; height: auto; }
+  @media (max-width: 740px) {
+    .featured-writing.has-image { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>
